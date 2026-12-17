@@ -67,7 +67,8 @@ function LanternVisual({ imgOk, shadow }) {
 function WishText({ text, size, animated }) {
   const chars = Array.from(text).slice(0, MAX_LENGTH);
   const len = chars.length;
-const fontSize = size * (len <= 10 ? 0.125 : len <= 20 ? 0.1 : len <= 35 ? 0.08 : 0.068);
+  const fontSize =
+    size * (len <= 10 ? 0.125 : len <= 20 ? 0.1 : len <= 35 ? 0.08 : 0.068);
   return (
     <span
       style={{
@@ -79,7 +80,7 @@ const fontSize = size * (len <= 10 ? 0.125 : len <= 20 ? 0.1 : len <= 35 ? 0.08 
         lineHeight: 1.35,
         letterSpacing: "-0.01em",
         wordBreak: "break-all",
-       fontFamily: "'Spoqa Han Sans Neo', sans-serif",
+        fontFamily: "'Spoqa Han Sans Neo', sans-serif",
         color: "#5A2A00",
         textShadow:
           "0 0 0.18em rgba(255,255,225,0.95), 0 0 0.45em rgba(255,240,170,0.9)",
@@ -92,7 +93,7 @@ const fontSize = size * (len <= 10 ? 0.125 : len <= 20 ? 0.1 : len <= 35 ? 0.08 
               key={i}
               className="inline-block"
               initial={{ opacity: 0 }}
-	      animate={{ opacity: 1 }}
+              animate={{ opacity: 1 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
             >
               {ch === " " ? "\u00A0" : ch}
@@ -102,6 +103,7 @@ const fontSize = size * (len <= 10 ? 0.125 : len <= 20 ? 0.1 : len <= 35 ? 0.08 
     </span>
   );
 }
+
 /* ───────────── 강 위의 작은 연등 1개 ───────────── */
 const RiverLantern = React.memo(function RiverLantern({ l, d, imgOk, register }) {
   const box = d * TEXT_RES;
@@ -164,8 +166,8 @@ function River({ lanterns, active, imgOk, onBack }) {
   activeRef.current = active;
 
   const worldRef = useRef(null);
-  const bodiesRef = useRef([]);        // 물리 계산용 연등 목록
-  const elsRef = useRef(new Map());    // 연등 DOM 요소
+  const bodiesRef = useRef([]); // 물리 계산용 연등 목록
+  const elsRef = useRef(new Map()); // 연등 DOM 요소
   const view = useRef({ zoom: 1, x: 0, y: 0 });
   const pointers = useRef(new Map());
   const [textVisible, setTextVisible] = useState(false);
@@ -507,7 +509,7 @@ function River({ lanterns, active, imgOk, onBack }) {
 }
 
 /* ───────────── 페이지 ───────────── */
-export default function WishLanternPage() {
+export default function App() {
   const [scene, setScene] = useState("write"); // "write" | "river"
   const [wish, setWish] = useState("");
   const [sending, setSending] = useState(false);
@@ -578,11 +580,11 @@ export default function WishLanternPage() {
     <div className="w-full flex justify-center bg-white">
       <style>{`
         @font-face {
-  font-family: 'Spoqa Han Sans Neo';
-  src: url('/fonts/SpoqaHanSansNeo-Thin.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
+          font-family: 'Spoqa Han Sans Neo';
+          src: url('/fonts/SpoqaHanSansNeo-Thin.woff2') format('woff2');
+          font-weight: 400;
+          font-display: swap;
+        }
         .wish-screen {
           height: 100vh;
           height: 100dvh;
